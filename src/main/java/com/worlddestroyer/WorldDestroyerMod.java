@@ -42,12 +42,12 @@ public class WorldDestroyerMod implements ModInitializer {
 
     // ---- tweak these ----
     private static final int DURATION_TICKS = 300;      // 15 seconds (20 ticks = 1 second)
-    private static final int TNT_PER_TICK = 8;          // 8 * 300 = 2400 TNT total (lower this if your game lags)
+    private static final int TNT_PER_TICK = 16;         // 16 * 300 = 4800 TNT total (lower this if your game lags)
     private static final int HEIGHT_ABOVE_PLAYER = 20;  // blocks above the player
     private static final int INNER_WIDTH = 4;           // portal opening size
     private static final int INNER_HEIGHT = 5;
-    private static final double MIN_SPEED = 2.0;
-    private static final double MAX_SPEED = 3.5;
+    private static final double MIN_SPEED = 1.0;
+    private static final double MAX_SPEED = 1.8;
     private static final int MIN_FUSE = 60;
     private static final int MAX_FUSE = 120;
     // ---------------------
