@@ -131,11 +131,17 @@ public class WorldDestroyerMod implements ModInitializer {
         private final ServerWorld world;
         private final Map<BlockPos, BlockState> saved = new LinkedHashMap<>();
         private final Vec3d center;
+        private final double halfX; // half the frame width + margin
+        private final double halfY; // half the frame height + margin
+        private final double halfZ; // half the frame thickness + margin
         private int ticksLeft = DURATION_TICKS;
 
-        private ActivePortal(ServerWorld world, Vec3d center) {
+        private ActivePortal(ServerWorld world, Vec3d center, double halfX, double halfY, double halfZ) {
             this.world = world;
             this.center = center;
+            this.halfX = halfX;
+            this.halfY = halfY;
+            this.halfZ = halfZ;
         }
 
         static ActivePortal create(ServerWorld world, BlockPos requestedBase) {
@@ -152,7 +158,10 @@ public class WorldDestroyerMod implements ModInitializer {
                     origin.getY() + frameH / 2.0,
                     origin.getZ() + 0.5);
 
-            ActivePortal portal = new ActivePortal(world, center);
+            // invisible box just outside the obsidian frame; TNT starts on its surface so the frame can't block it
+            double margin = 0.8;
+            ActivePortal portal = new ActivePortal(world, center,
+                    frameW / 2.0 + margin, frameH / 2.0 + margin, 0.5 + margin);
 
             BlockState obsidian = Blocks.OBSIDIAN.getDefaultState();
             BlockState portalState = Blocks.NETHER_PORTAL.getDefaultState()
@@ -185,8 +194,16 @@ public class WorldDestroyerMod implements ModInitializer {
                 }
                 dir = dir.normalize().multiply(MIN_SPEED + random.nextDouble() * (MAX_SPEED - MIN_SPEED));
 
-                TntEntity tnt = new TntEntity(world, center.x, center.y, center.z, null);
+                // start point = where this direction leaves the box around the frame
+                Vec3d unit = dir.normalize();
+                double t = Math.min(halfX / Math.max(Math.abs(unit.x), 1.0E-6),
+                        Math.min(halfY / Math.max(Math.abs(unit.y), 1.0E-6),
+                                halfZ / Math.max(Math.abs(unit.z), 1.0E-6)));
+                Vec3d start = center.add(unit.multiply(t));
+
+                TntEntity tnt = new TntEntity(world, start.x, start.y, start.z, null);
                 tnt.setFuse(MIN_FUSE + random.nextInt(MAX_FUSE - MIN_FUSE + 1));
+                tnt.setPortalCooldown(400); // so the TNT doesn't get teleported by the portal
                 tnt.setVelocity(dir);
                 world.spawnEntity(tnt);
             }
