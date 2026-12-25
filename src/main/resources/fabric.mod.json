@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "world_destroyer",
+  "version": "${version}",
+  "name": "World Destroyer",
+  "description": "Adds the World Destroyer rod. Reel it in and a portal opens above you and rains TNT in every direction.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.worlddestroyer.WorldDestroyerMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
