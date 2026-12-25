@@ -41,15 +41,15 @@ public class WorldDestroyerMod implements ModInitializer {
     private static final String TAG = "world_destroyer";
 
     // ---- tweak these ----
-    private static final int DURATION_TICKS = 100;      // 5 seconds
-    private static final int TNT_PER_TICK = 4;          // 4 * 100 = 400 TNT total
+    private static final int DURATION_TICKS = 300;      // 15 seconds (20 ticks = 1 second)
+    private static final int TNT_PER_TICK = 3;          // 3 * 300 = 900 TNT total
     private static final int HEIGHT_ABOVE_PLAYER = 12;  // blocks above the player
     private static final int INNER_WIDTH = 4;           // portal opening size
     private static final int INNER_HEIGHT = 5;
-    private static final double MIN_SPEED = 0.8;
-    private static final double MAX_SPEED = 1.6;
-    private static final int MIN_FUSE = 40;
-    private static final int MAX_FUSE = 80;
+    private static final double MIN_SPEED = 1.0;
+    private static final double MAX_SPEED = 2.0;
+    private static final int MIN_FUSE = 60;
+    private static final int MAX_FUSE = 120;
     // ---------------------
 
     private static final List<ActivePortal> ACTIVE = new ArrayList<>();
