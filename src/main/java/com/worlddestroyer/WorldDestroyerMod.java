@@ -123,7 +123,7 @@ public class WorldDestroyerMod implements ModInitializer {
             return false;
         }
         NbtComponent data = stack.get(DataComponentTypes.CUSTOM_DATA);
-        return data != null && data.contains(TAG);
+        return data != null && data.copyNbt().contains(TAG);
     }
 
     /** One running portal: builds it, rains TNT for DURATION_TICKS, then removes it. */
