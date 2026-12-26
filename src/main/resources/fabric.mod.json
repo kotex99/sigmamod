@@ -3,12 +3,15 @@
   "id": "world_destroyer",
   "version": "${version}",
   "name": "World Destroyer",
-  "description": "Adds the World Destroyer rod. Reel it in and a portal opens above you and rains TNT in every direction.",
+  "description": "Adds the World Destroyer rod and the Orbital Warden Cannon rod.",
   "authors": ["You"],
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.worlddestroyer.WorldDestroyerMod"]
+    "main": [
+      "com.worlddestroyer.WorldDestroyerMod",
+      "com.worlddestroyer.OrbitalWardenCannon"
+    ]
   },
   "depends": {
     "fabricloader": ">=0.18.1",
